@@ -44,7 +44,7 @@ This lane is also used by the sparkle package creator tool. Therefore the upload
 We need this package creator to be able to create a Sparkle package after Telekom sent us the signed version of their app. https://sosimple.atlassian.net/l/c/G71YsTQm
 Our regular build process is able to make a Sparkle package starting from source code, with this `Sparkle package creator`, we can directly make a package from an already existing DMG.
 
-- Package creator URL: https://ci.smfhq.com/job/HiDrive_App/job/Sparkle-Package-Creator_iOS/
+- Package creator URL: https://ci.cibre.de/job/HiDrive_App/job/Sparkle-Package-Creator_iOS/
 - In any case, the packages created via this method are stored as a release in this repo: https://github.com/smartmobilefactory/SMF-Sparkle-Packages-Container
 
 
