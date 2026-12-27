@@ -69,7 +69,6 @@ private_lane :smf_super_ios_build do |options|
 
   smf_download_provisioning_profiles(
       team_id: build_variant_ios_config[:team_id],
-      apple_id: build_variant_ios_config[:apple_id],
       use_wildcard_signing: build_variant_ios_config[:use_wildcard_signing],
       bundle_identifier: build_variant_ios_config[:bundle_identifier],
       use_default_match_config: build_variant_ios_config[:match].nil?,
@@ -157,7 +156,6 @@ private_lane :smf_super_upload_to_apple do |options|
 
   smf_upload_to_testflight(
       build_variant: build_variant,
-      apple_id: build_variant_ios_config[:apple_id],
       itc_team_id: build_variant_ios_config[:itc_team_id],
       itc_apple_id: build_variant_ios_config[:itc_apple_id],
       skip_waiting_for_build_processing: build_variant_ios_config[:itc_skip_waiting].nil? ? false : build_variant_ios_config[:itc_skip_waiting],

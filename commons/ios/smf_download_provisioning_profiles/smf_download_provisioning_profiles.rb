@@ -3,7 +3,6 @@ private_lane :smf_download_provisioning_profiles do |options|
 
   # Parameters
   team_id = options[:team_id]
-  apple_id = options[:apple_id]
   use_wildcard_signing = options[:use_wildcard_signing]
   bundle_identifier = options[:bundle_identifier]
   use_default_match_config = options[:use_default_match_config]
@@ -39,7 +38,6 @@ private_lane :smf_download_provisioning_profiles do |options|
       type: match_type,
       read_only: match_read_only,
       extensions_suffixes: extensions_suffixes,
-      apple_id: apple_id,
       team_id: team_id,
       # template_name: template_name, # Removed due to Apple API deprecation
       force: force,
@@ -59,7 +57,6 @@ private_lane :smf_download_provisioning_profiles do |options|
               type: 'enterprise',
               read_only: match_read_only,
               extensions_suffixes: extensions_suffixes,
-              apple_id: apple_id,
               team_id: team_id,
               # template_name: template_name, # Removed due to Apple API deprecation
               force: force,
@@ -77,7 +74,6 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
   type = options[:type]
   read_only = type.nil? ? false : options[:read_only]
   extensions_suffixes = options[:extensions_suffixes]
-  apple_id = options[:apple_id]
   team_id = options[:team_id]
 
   force = options[:force]
@@ -99,13 +95,10 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
     end
   end
 
-  if apple_id.nil? || team_id.nil?
-    raise "Error username or team id for fastlane match is nil"
+  if team_id.nil?
+    raise "Error team id for fastlane match is nil"
   end
 
-  # Create App Store Connect API key if environment variables are available
-  api_key = nil
-  
   # Debug: Comprehensive environment variable analysis
   UI.important("=== API KEY ENVIRONMENT VARIABLES DEBUG ===")
 
@@ -139,17 +132,10 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
 
   UI.important("=== END DEBUG ===")
 
-  
-  if ENV['APP_STORE_CONNECT_API_KEY_ID'] && ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'] && ENV['APP_STORE_CONNECT_API_KEY_PATH']
-    UI.message('Using App Store Connect API key for provisioning profiles')
-    api_key = app_store_connect_api_key(
-      key_id: ENV['APP_STORE_CONNECT_API_KEY_ID'],
-      issuer_id: ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'],
-      key_filepath: ENV['APP_STORE_CONNECT_API_KEY_PATH'],
-      duration: 1200
-    )
-  else
-    UI.message('Using username/password authentication for provisioning profiles (fallback)')
+  # Only reading from the match repository does not need Apple at all.
+  api_key = nil
+  if read_only != true || smf_missing_app_store_connect_api_key_variables.empty?
+    api_key = smf_app_store_connect_api_key
   end
 
   # Debug: Log exact match parameters
@@ -159,7 +145,6 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
   UI.message("  readonly: #{read_only}")
   UI.message("  app_identifier: #{[app_identifier]}")
   UI.message("  api_key: #{api_key ? 'API_KEY_OBJECT_SET' : 'nil'}")
-  UI.message("  username: #{api_key ? 'nil (using api_key)' : apple_id}")
   UI.message("  team_id: #{team_id}")
   UI.message("  api_key_path: NOT_EXPLICITLY_SET")
   UI.message("  platform: #{platform}")
@@ -179,7 +164,6 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
     readonly: read_only,
     app_identifier: [app_identifier],
     api_key: api_key,
-    username: api_key ? nil : apple_id,
     team_id: team_id,
     git_url: git_url,
     git_branch: git_branch,
@@ -212,7 +196,6 @@ private_lane :smf_download_provisioning_profile_using_match do |options|
       readonly: read_only,
       app_identifier: extension_identifiers,
       api_key: api_key,
-      username: api_key ? nil : apple_id,
       team_id: team_id,
       git_url: git_url,
       git_branch: git_branch,

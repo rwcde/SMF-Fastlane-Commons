@@ -200,7 +200,6 @@ The Apple app setup is use for iOS-Apps which are catalyst enabled. This means t
 ...
 "alpha": {
     "scheme"				: "Example-Scheme",
-    "apple_id"				: "...",
     "bundle_identifier"		: "...",
     ...
     "alt_platforms" : {

@@ -62,7 +62,6 @@ private_lane :smf_super_build do |options|
 
     smf_download_provisioning_profiles(
       team_id: smf_config_get(build_variant, :team_id),
-      apple_id: smf_config_get(build_variant, :apple_id),
       use_wildcard_signing: smf_config_get(build_variant, :use_wildcard_signing),
       bundle_identifier: smf_config_get(build_variant, :bundle_identifier),
       use_default_match_config: smf_config_get(build_variant, :match).nil?,
@@ -148,7 +147,6 @@ lane :smf_pipeline_download_provisioning_profiles do |options|
 
   smf_download_provisioning_profiles(
     team_id: smf_config_get(build_variant, :team_id),
-    apple_id: smf_config_get(build_variant, :apple_id),
     use_wildcard_signing: smf_config_get(build_variant, :use_wildcard_signing),
     bundle_identifier: smf_config_get(build_variant, :bundle_identifier),
     use_default_match_config: smf_config_get(build_variant, :match).nil?,
@@ -344,7 +342,6 @@ private_lane :smf_super_create_dmg_and_gatekeeper do |options|
     should_notarize: should_notarize,
     dmg_path: dmg_path,
     bundle_id: smf_config_get(build_variant, :bundle_identifier),
-    username: smf_config_get(build_variant, :apple_id),
     asc_provider: smf_config_get(build_variant, :team_id),
     custom_provider: smf_config_get(build_variant, :notarization_custom_provider)
   )
@@ -436,7 +433,6 @@ private_lane :smf_super_upload_to_apple do |options|
 
   smf_upload_to_testflight(
     build_variant: build_variant,
-    apple_id: smf_config_get(build_variant, :apple_id),
     itc_team_id: smf_config_get(build_variant, :itc_team_id),
     itc_apple_id: smf_config_get(build_variant, :itc_apple_id),
     skip_waiting_for_build_processing: smf_config_get(build_variant, :itc_skip_waiting),
@@ -572,7 +568,6 @@ private_lane :smf_super_prepare_app_store_release do |options|
   # Get config for this variant
   bundle_id = smf_config_get(build_variant, :bundle_identifier)
   itc_team_id = smf_config_get(build_variant, :itc_team_id)
-  username = smf_config_get(build_variant, :apple_id)
 
   UI.header "📝 Preparing App Store release for #{build_variant}"
   UI.message "   Version: #{version_name}"
@@ -584,19 +579,7 @@ private_lane :smf_super_prepare_app_store_release do |options|
     return
   end
 
-  # Create App Store Connect API key if environment variables are available
-  api_key = nil
-  if ENV['APP_STORE_CONNECT_API_KEY_ID'] && ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'] && ENV['APP_STORE_CONNECT_API_KEY_PATH']
-    UI.message 'Using App Store Connect API key for authentication'
-    api_key = app_store_connect_api_key(
-      key_id: ENV['APP_STORE_CONNECT_API_KEY_ID'],
-      issuer_id: ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'],
-      key_filepath: ENV['APP_STORE_CONNECT_API_KEY_PATH'],
-      duration: 1200
-    )
-  else
-    UI.message 'Using username/password authentication (fallback)'
-  end
+  api_key = smf_app_store_connect_api_key
 
   ENV["FASTLANE_ITC_TEAM_ID"] = itc_team_id
 
@@ -611,7 +594,6 @@ private_lane :smf_super_prepare_app_store_release do |options|
     force: true,  # Create version if doesn't exist
     run_precheck_before_submit: false,
     api_key: api_key,
-    username: api_key ? nil : username,
     team_id: itc_team_id
   )
 
@@ -638,7 +620,6 @@ private_lane :smf_super_submit_testflight_to_app_store do |options|
   # Get config for this variant
   bundle_id = smf_config_get(build_variant, :bundle_identifier)
   itc_team_id = smf_config_get(build_variant, :itc_team_id)
-  username = smf_config_get(build_variant, :apple_id)
 
   UI.header "🚀 Submitting to App Store for #{build_variant}"
   UI.message "   Version: #{version_name}"
@@ -652,19 +633,7 @@ private_lane :smf_super_submit_testflight_to_app_store do |options|
     return
   end
 
-  # Create App Store Connect API key if environment variables are available
-  api_key = nil
-  if ENV['APP_STORE_CONNECT_API_KEY_ID'] && ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'] && ENV['APP_STORE_CONNECT_API_KEY_PATH']
-    UI.message 'Using App Store Connect API key for authentication'
-    api_key = app_store_connect_api_key(
-      key_id: ENV['APP_STORE_CONNECT_API_KEY_ID'],
-      issuer_id: ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'],
-      key_filepath: ENV['APP_STORE_CONNECT_API_KEY_PATH'],
-      duration: 1200
-    )
-  else
-    UI.message 'Using username/password authentication (fallback)'
-  end
+  api_key = smf_app_store_connect_api_key
 
   ENV["FASTLANE_ITC_TEAM_ID"] = itc_team_id
 
@@ -685,7 +654,6 @@ private_lane :smf_super_submit_testflight_to_app_store do |options|
       add_id_info_uses_idfa: false
     },
     api_key: api_key,
-    username: api_key ? nil : username,
     team_id: itc_team_id
   )
 
@@ -707,26 +675,11 @@ private_lane :smf_super_get_latest_draft_version do |options|
   # Get config for this variant
   bundle_id = smf_config_get(build_variant, :bundle_identifier)
   itc_team_id = smf_config_get(build_variant, :itc_team_id)
-  username = smf_config_get(build_variant, :apple_id)
 
-  # Create App Store Connect API key if environment variables are available
-  api_key = nil
-  if ENV['APP_STORE_CONNECT_API_KEY_ID'] && ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'] && ENV['APP_STORE_CONNECT_API_KEY_PATH']
-    api_key = app_store_connect_api_key(
-      key_id: ENV['APP_STORE_CONNECT_API_KEY_ID'],
-      issuer_id: ENV['APP_STORE_CONNECT_API_KEY_ISSUER_ID'],
-      key_filepath: ENV['APP_STORE_CONNECT_API_KEY_PATH'],
-      duration: 1200
-    )
-  end
+  # Also signs Spaceship in, app_store_connect_api_key sets its token by default.
+  smf_app_store_connect_api_key
 
   require 'spaceship'
-
-  # Initialize Spaceship with username/password if API key is not used
-  # (API key authentication is handled automatically by app_store_connect_api_key with set_spaceship_token: true)
-  if !api_key
-    Spaceship::ConnectAPI.login(username)
-  end
 
   # Find the app
   app = Spaceship::ConnectAPI::App.find(bundle_id)

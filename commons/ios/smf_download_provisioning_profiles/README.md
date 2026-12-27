@@ -4,14 +4,13 @@ to be used for building the app with the smf_build_apple_app lane.
 
 ## Authentication
 
-This lane supports both modern App Store Connect API key authentication and legacy username/password authentication:
+This lane needs an App Store Connect API key. The following environment variables have to be set, otherwise the lane stops with an error:
 
-1. **App Store Connect API Key (Recommended)**: If the following environment variables are set, the lane will use API key authentication:
-   - `APP_STORE_CONNECT_API_KEY_ID`
-   - `APP_STORE_CONNECT_API_KEY_ISSUER_ID`
-   - `APP_STORE_CONNECT_API_KEY_PATH`
+- `APP_STORE_CONNECT_API_KEY_ID`
+- `APP_STORE_CONNECT_API_KEY_ISSUER_ID`
+- `APP_STORE_CONNECT_API_KEY_PATH`
 
-2. **Username/Password (Fallback)**: If API key environment variables are not available, the lane falls back to username/password authentication using the provided `apple_id` or the default `development@smfhq.com`.
+With `match_read_only: true` the key is optional, because match then only reads its repository.
 
 There are basically two cases for the match call:
 
@@ -26,7 +25,6 @@ Example Call:
 ```
 smf_download_provisioning_profiles(
   team_id: "JZ2H644EU7",                                                            # The Team ID to use for the Apple Member Center.
-  apple_id: "development@smfhq.com",                                                # The apple id to use. In most cases this will be development@smfhq.com.
   use_wildcard_signing: true,                                                       # If enabled, the Wildcard provisioning profile will be downloaded instead of one which matches the bundle identifier.
   bundle_identifier: "com.smartmobilefactory.enterprise.strato.osx.hidrive.alpha",  # The bundle identifier of the target configured on the Apple Developer portal
   use_default_match_config: false,                                                  # If no properties aree given in the config.json this should be set to true so the default settings are used for enterprise alpha/beta builds.

@@ -88,7 +88,6 @@ private_lane :smf_pod_super_unit_tests do |options|
 
       smf_download_provisioning_profiles(
           team_id: build_variant_config[:team_id],
-          apple_id: build_variant_config[:apple_id],
           use_wildcard_signing: build_variant_config[:use_wildcard_signing],
           bundle_identifier: build_variant_config[:bundle_identifier],
           use_default_match_config: build_variant_config[:match].nil?,
