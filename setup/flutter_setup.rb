@@ -1,4 +1,4 @@
-# Setup Dependencies - pod install & `sh generate.sh` (optional: Phrase App)
+# Setup Dependencies - pod install & `sh generate.sh`
 
 private_lane :smf_super_shared_setup_dependencies do |options|
 

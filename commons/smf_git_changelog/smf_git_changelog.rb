@@ -92,7 +92,7 @@ private_lane :smf_git_changelog do |options|
 
   # Process app commits for changelog
   cleaned_changelog_messages = []
-  ignored_commits = [/Release Pod.*/, /Increment build number.*/, /Updating i18n/, /Updated strings from Phrase/]
+  ignored_commits = [/Release Pod.*/, /Increment build number.*/, /Updating i18n/, /Updated strings from Phrase/, /Updated strings from Tolgee/]
 
   app_commits.each do |commit|
     commit_message = "- #{commit[:message]}"

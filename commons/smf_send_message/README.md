@@ -33,9 +33,9 @@ This lane can be used to send a deprecation warning. This warning will be displa
 
 ```
 smf_send_deprecation_warning(
-    title: "Use of deprecated phrase app scripts",
-    message: "This projects uses deprecated phraseapp scripts!"
+    title: "Use of a deprecated lane",
+    message: "This project uses a deprecated lane!"
     estimated_time: "10m",
-    requirements: ['Access to Project on PhraseApp', 'Access to something else']
+    requirements: ['Access to the project', 'Access to something else']
 )
 ```

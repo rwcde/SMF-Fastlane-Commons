@@ -31,10 +31,6 @@ $SMF_CI_ANDROID_ERROR_LOG = 'ci-android-error-log'
 $SMF_CI_FLUTTER_ERROR_LOG = 'ci-flutter-error-log'
 $SMF_CI_DIAGNOSTIC_CHANNEL = 'ci-diagnostic-messages'
 
-# PhraseApp
-$SMF_PHRASE_APP_ACCESS_TOKEN_KEY = 'PHRASEAPP_API_ACCESS_TOKEN'
-$SMF_PHRASE_APP_SCRIPTS_REPO_URL = 'git@github.com:smartmobilefactory/Phraseapp-CI.git'
-
 # Changelog
 $CHANGELOG_TEMP_FILE = 'temp_changelog.txt'
 $CHANGELOG_TEMP_FILE_HTML = 'temp_changelog.html'

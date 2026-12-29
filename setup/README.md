@@ -150,7 +150,7 @@ For each platform they are ordered by the following criteria:
 This lane generates the Jenkinsfile if it was outdated. If there are other files which should be generated, you can overwrite this lane.
 
 #### `smf_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes install pods if a podfile is present in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example Phrase-App should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
+These lanes install pods if a podfile is present in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example the Tolgee string sync should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
 
 #### `smf_build`
 This lane downloads the provisioning profiles and builds the app and saves the IPA. :floppy_disk:
@@ -223,7 +223,7 @@ For each build_variant where an 'alt_platforms-macos' entry exists, the addition
 This lane generates the Jenkinsfile if it was outdated. If there are other files which should be generated, you can overwrite this lane.
 
 #### `smf_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes install pods if a podfile is present in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example Phrase-App should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
+These lanes install pods if a podfile is present in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example the Tolgee string sync should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
 
 #### `smf_build`
 This lane downloads the provisioning profiles and builds the app and saves the IPA/App. :floppy_disk:
@@ -269,7 +269,7 @@ This lane pushes changes to GitHub using the created tag. Is also creates a GitH
 ### Pull Request Lanes
 
 #### `smf_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes do nothing, yet. :grin: You could overwrite one to use Phraseapp. To get to know how, have a look at the [example](#Example`). :wink:
+These lanes do nothing, yet. :grin: You could overwrite one, e.g. to sync strings with Tolgee. To get to know how, have a look at the [example](#Example`). :wink:
 
 #### `smf_build`
 This lane builds the app and saves the apk. :floppy_disk: The Keystore will be pulled if the keystore folder is defined in the Config.json. To add a folder name just add `keystore` to the build variant config. :key:
@@ -341,7 +341,7 @@ source that won is logged; the paths that were tried and missed are at
 This lane generates the Jenkinsfile if it was outdated. If there are other files which should be generated, you can overwrite this lane.
 
 #### `smf_shared_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes install pods if a podfile is present and execute `sh generate.sh` in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example Phrase-App should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
+These lanes install pods if a podfile is present and execute `sh generate.sh` in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example the Tolgee string sync should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
 
 #### `smf_ios_build`
 This lane downloads the provisioning profiles and builds the iOS App of the flutter project by first building the App via flutter command `build ios` and building it as a default iOS app afterwards.
@@ -395,7 +395,7 @@ This lane pushes changes to GitHub using the created tag. It also creates a GitH
 This lane generates the Jenkinsfile if it was outdated. If there are other files which should be generated, you can overwrite this lane.
 
 #### `smf_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes install pods if a podfile is present in the project. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example Phrase-App should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
+These lanes install pods if a podfile is present in the project. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example the Tolgee string sync should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
 
 #### `smf_build`
 This lane builds the macOS app.
@@ -438,42 +438,18 @@ This lane pushes changes to GitHub using the created tag. It also creates a GitH
 To add custom behaviour for your app you can simply overwrite the default lane in the Fastfile in your project. :wrench:
 
 ## Example
-Use Phraseapp for iOS app.
+Sync the strings with Tolgee in alpha builds (see `commons/smf_sync_with_tolgee/README.md`).
 ```
-override_lane :smf_setup_dependencies_build do | options |
-  # call the default setup
-  smf_super_setup_dependencies(options)
+override_lane :smf_build do |options|
+  if options[:build_variant] == 'alpha'
+    smf_sync_with_tolgee(
+      project_id: 6,
+      base: 'Base',
+      resource_dir: 'Resources',
+      languages: { 'Base' => 'en', 'de' => 'de' }
+    )
+  end
 
-  # Add custom sync phrase app call
-  phrase_app_properties = {
-      :format           => "...",
-      :access_token_key => "...",
-      :project_id       => "...",
-      :source           => "...",
-      :locales          => [
-          "...",
-          "..."
-      ],
-      :base_directory   => "...",
-      :files            => [
-          "...",
-          "..."
-      ],
-      :forbid_comments_in_source => true,                   # Optional, remove if not needed
-      :files_prefix              => "...",                  # Optional, remove if not needed
-      :git_branch                => options[:git_branch],   # Optional, leave options[:git_branch] as default value       
-      :extensions                => [
-          {
-              :project_id       => "...",
-              :base_directory   => "...",
-              :files            => [
-                  "...",
-                  "..."
-              ]
-          }
-      ]
-  }
-  
-  smf_sync_with_phrase_app(phrase_app_properties)
+  smf_super_build(options)
 end
 ```
