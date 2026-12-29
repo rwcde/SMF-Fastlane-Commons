@@ -97,7 +97,7 @@ def smf_clone_fastlane_commons_repo
 
   UI.message('Downloading Fastlane Commons Repository.')
   # Only the files are used, never the history (RWCIT-2101)
-  sh 'git clone --depth 1 -b "' + @fastlane_commons_branch + "\" git@github.com:smartmobilefactory/SMF-Fastlane-Commons.git #{@fastlane_commons_dir_path}"
+  sh 'git clone --depth 1 -b "' + @fastlane_commons_branch + "\" git@github.com:rwcde/SMF-Fastlane-Commons.git #{@fastlane_commons_dir_path}"
 end
 
 smf_set_platform_dynamically_if_needed

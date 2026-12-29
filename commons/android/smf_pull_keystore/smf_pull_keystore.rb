@@ -6,7 +6,7 @@ private_lane :smf_pull_keystore do |options|
 
   Dir.chdir(clone_root_folder) do
     sh("rm -r -f ./Android-Keystores")
-    sh("git clone https://github.com/smartmobilefactory/Android-Keystores.git")
+    sh("git clone https://github.com/rwcde/Android-Keystores.git")
     sh("cd ./Android-Keystores; sh crypto.sh -decrypt #{keystore_folder}")
   end
 

@@ -45,7 +45,7 @@ We need this package creator to be able to create a Sparkle package after Teleko
 Our regular build process is able to make a Sparkle package starting from source code, with this `Sparkle package creator`, we can directly make a package from an already existing DMG.
 
 - Package creator URL: https://ci.cibre.de/job/HiDrive_App/job/Sparkle-Package-Creator_iOS/
-- In any case, the packages created via this method are stored as a release in this repo: https://github.com/smartmobilefactory/SMF-Sparkle-Packages-Container
+- In any case, the packages created via this method are stored as a release in this repo: https://github.com/rwcde/SMF-Sparkle-Packages-Container
 
 
 ### Custom Sparkle Credentials for MacOS-Apps
