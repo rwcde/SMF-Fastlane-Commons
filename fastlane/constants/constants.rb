@@ -28,7 +28,6 @@ $DEVELOPMENT_DIRECTORY_KEY = 'DEVELOPMENT_DIR'
 # Default Slack channel to send logs to
 $SMF_CI_IOS_ERROR_LOG = 'ci-ios-error-log'
 $SMF_CI_ANDROID_ERROR_LOG = 'ci-android-error-log'
-$SMF_CI_FLUTTER_ERROR_LOG = 'ci-flutter-error-log'
 $SMF_CI_DIAGNOSTIC_CHANNEL = 'ci-diagnostic-messages'
 
 # Changelog
@@ -68,13 +67,11 @@ $SEND_ERRORS_TO_CI_SLACK_CHANNEL_ONLY_KEY = 'SEND_ERRORS_TO_CI_SLACK_CHANNEL_ONL
 $CONFIG_DEPRECATED_FILES_FOLDERS_COMMONS = ['.MetaJSON', '.codebeatignore', '.codebeatsettings', '.codeclimate.yml', 'smf.properties']
 $CONFIG_DEPRECATED_FILES_FOLDERS_IOS = []
 $CONFIG_DEPRECATED_FILES_FOLDERS_ANDROID = []
-$CONFIG_DEPRECATED_FILES_FOLDERS_FLUTTER = []
 
 # Required Config.json/project keys
 $CONFIG_REQUIRED_PROJECT_KEYS_COMMONS = ['slack_channel', 'project_name']
 $CONFIG_REQUIRED_PROJECT_KEYS_IOS = []
 $CONFIG_REQUIRED_PROJECT_KEYS_ANDROID = []
-$CONFIG_REQUIRED_PROJECT_KEYS_FLUTTER = []
 
 # Optional Config.json/project keys
 # xcode_version is optional: without it the build uses /Applications/Xcode.app
@@ -85,9 +82,7 @@ $CONFIG_REQUIRED_PROJECT_KEYS_FLUTTER = []
 $CONFIG_OPTIONAL_PROJECT_KEYS_COMMONS = ['custom_credentials']
 $CONFIG_OPTIONAL_PROJECT_KEYS_IOS = ['xcode_version', 'unit_test_runner_xcode_version', 'dmg_template_path', 'skip_build_nr_update_in_plists', 'skip_thread_sanitizer_for_unit_tests', 'use_custom_jenkinsfile']
 $CONFIG_OPTIONAL_PROJECT_KEYS_ANDROID = []
-$CONFIG_OPTIONAL_PROJECT_KEYS_FLUTTER = ['xcode_version']
 
 # Deprecated Config.json/build_variants
 $CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_IOS = ['pr.archive_ipa']
 $CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_ANDROID = []
-$CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_FLUTTER = []

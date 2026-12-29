@@ -16,9 +16,6 @@ APPLE_TEMPLATE_JENKINS_FILE = 'Jenkinsfile_Apple.template'
 ANDROID_APP_TEMPLATE_JENKINS_FILE = 'Jenkinsfile_Android.template'
 ANDROID_FRAMEWORK_TEMPLATE_JENKINS_FILE = 'Jenkinsfile_Android_Framework.template'
 
-# Flutter Template
-FLUTTER_APP_TEMPLATE_JENKINS_FILE = 'Jenkinsfile_Flutter.template'
-
 private_lane :smf_generate_jenkins_file do |options|
 
   ios_build_nodes = options[:ios_build_nodes]
@@ -59,8 +56,6 @@ def _smf_jenkins_file_template_path
     else
       path = "#{@fastlane_commons_dir_path}/commons/smf_generate_jenkins_file/#{ANDROID_APP_TEMPLATE_JENKINS_FILE}"
     end
-  when :flutter
-    path = "#{@fastlane_commons_dir_path}/commons/smf_generate_jenkins_file/#{FLUTTER_APP_TEMPLATE_JENKINS_FILE}"
   when :ios_framework
     path = "#{@fastlane_commons_dir_path}/commons/smf_generate_jenkins_file/#{POD_TEMPLATE_JENKINS_FILE}"
   when :apple, :ios, :macos

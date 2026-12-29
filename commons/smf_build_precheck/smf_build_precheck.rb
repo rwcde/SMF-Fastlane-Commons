@@ -17,8 +17,6 @@ private_lane :smf_build_precheck do |options|
     )
 
     _smf_verify_podspecs(podspecs)
-  when :flutter
-    _smf_perform_build_precheck(upload_itc, itc_apple_id)
   else
     UI.message("Build Precheck: Nothing reportable found")
   end
@@ -43,7 +41,7 @@ end
 
 def _smf_perform_build_precheck_for_pods_spec_repo_url(pods_specs_repo = false)
 
-  podfile = @platform == :flutter ? "#{smf_workspace_dir}/ios/Podfile" : "#{smf_workspace_dir}/Podfile"
+  podfile = "#{smf_workspace_dir}/Podfile"
   if File.exist?(podfile)
     podfile_content = File.read(podfile)
     https_in_podfile = !podfile_content.match(/source 'https:\/\/github\.com\/smartmobilefactory\/SMF-CocoaPods-Specs(.git)?'/m).nil?

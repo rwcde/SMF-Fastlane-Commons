@@ -83,12 +83,3 @@ Example (legacy compatibility):
 ```ruby
 smf_run_swift_lint  # Shows informational message
 ```
-
-## smf_run_flutter_analyzer
-
-This lane runs the flutter command 'analyze' and saves the output to a .xml file.
-
-Example:
-```
-smf_run_flutter_analyzer
-```

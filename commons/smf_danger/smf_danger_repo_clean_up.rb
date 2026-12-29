@@ -18,8 +18,6 @@ def _smf_deprecated_files_for_platform
     deprecated_files += $CONFIG_DEPRECATED_FILES_FOLDERS_IOS
   when :android
     deprecated_files += $CONFIG_DEPRECATED_FILES_FOLDERS_ANDROID
-  when :flutter
-    deprecated_files += $CONFIG_DEPRECATED_FILES_FOLDERS_FLUTTER
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise "Unknown platform: #{@platform.to_s}"
@@ -69,8 +67,6 @@ def _smf_required_config_keys_for_platform
     required_keys += $CONFIG_REQUIRED_PROJECT_KEYS_IOS
   when :android
     required_keys += $CONFIG_REQUIRED_PROJECT_KEYS_ANDROID
-  when :flutter
-    required_keys += $CONFIG_REQUIRED_PROJECT_KEYS_FLUTTER
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise "Unknown platform: #{@platform.to_s}"
@@ -87,8 +83,6 @@ def _smf_optional_config_keys_for_platform
     optional_keys += $CONFIG_OPTIONAL_PROJECT_KEYS_IOS
   when :android
     optional_keys += $CONFIG_OPTIONAL_PROJECT_KEYS_ANDROID
-  when :flutter
-    optional_keys += $CONFIG_OPTIONAL_PROJECT_KEYS_FLUTTER
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise "Unknown platform: #{@platform.to_s}"
@@ -124,8 +118,6 @@ def _smf_deprecated_build_variant_keys_for_platform
     deprecated_keys = $CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_IOS
   when :android
     deprecated_keys = $CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_ANDROID
-  when :flutter
-    deprecated_keys = $CONFIG_DEPRECATED_BUILD_VARIANT_KEYS_FLUTTER
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise 'Unknown platform: "#{@platform.to_s}"'
