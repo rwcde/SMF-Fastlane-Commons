@@ -4,7 +4,7 @@ This tool can be used to create a sparkle package (appcast, release html, app's 
 - The customer is resigning and notarizing the DMG, and send it back to us
 - We create the Sparkle package, and send it back to them.
 
-When creating a Sparkle Package with this tool, a release is created and upload to [this](https://github.com/smartmobilefactory/SMF-Sparkle-Packages-Container) repository. Then the package is attached to the release conforming to the following naming scheme: <project_name>-<build_variant>-<build_number>.zip. **Example**: HiDrive-hidrive_alpha-1395.zip
+When creating a Sparkle Package with this tool, a release is created and upload to [this](https://github.com/rwcde/SMF-Sparkle-Packages-Container) repository. Then the package is attached to the release conforming to the following naming scheme: <project_name>-<build_variant>-<build_number>.zip. **Example**: HiDrive-hidrive_alpha-1395.zip
 
 The release tag is composed of the project name, build-variant and build number.
                                                                                                                                                                                               

@@ -1,4 +1,4 @@
-OWNER = "smartmobilefactory"
+OWNER = "rwcde"
 REPO = "SMF-Sparkle-Packages-Container"
 
 lane :smf_create_sparkle_package do |options|

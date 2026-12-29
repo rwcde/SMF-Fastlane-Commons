@@ -6,7 +6,7 @@ $DANGER_GITHUB_TOKEN_KEY = 'DANGER_GITHUB_API_TOKEN'
 
 # External URLs
 $JIRA_BASE_URL = 'https://sosimple.atlassian.net'
-$FASTLANE_MATCH_REPO_URL = 'git@github.com:smartmobilefactory/SMF-iOS-Fastlane-Match.git'
+$FASTLANE_MATCH_REPO_URL = 'git@github.com:rwcde/SMF-iOS-Fastlane-Match.git'
 
 # Keychain
 $SMF_IS_KEYCHAIN_ENABLED = 'SMF_IS_KEYCHAIN_ENABLED'
@@ -53,7 +53,7 @@ $IOS_UNIT_TESTS_BUILD_LOGS_DIRECTORY =  File.join($IOS_BUILD_OUTPUT_DIR, 'UnitTe
 $XCRESULT_DIR = File.join($IOS_DERIVED_DATA_PATH, 'Logs/Test')
 $IOS_RESULT_BUNDLE_PATH = File.join($IOS_BUILD_OUTPUT_DIR, 'reports/bundleResults.xcresult')
 
-$PODSPEC_REPO_SOURCES = ['git@github.com:smartmobilefactory/SMF-CocoaPods-Specs', 'https://github.com/CocoaPods/Specs']
+$PODSPEC_REPO_SOURCES = ['git@github.com:rwcde/SMF-CocoaPods-Specs', 'https://github.com/CocoaPods/Specs']
 
 ### Reporting ###
 # Google Sheets reporting has been disabled

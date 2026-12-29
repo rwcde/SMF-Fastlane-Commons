@@ -44,10 +44,10 @@ def _smf_perform_build_precheck_for_pods_spec_repo_url(pods_specs_repo = false)
   podfile = "#{smf_workspace_dir}/Podfile"
   if File.exist?(podfile)
     podfile_content = File.read(podfile)
-    https_in_podfile = !podfile_content.match(/source 'https:\/\/github\.com\/smartmobilefactory\/SMF-CocoaPods-Specs(.git)?'/m).nil?
+    https_in_podfile = !podfile_content.match(/source 'https:\/\/github\.com\/(?:rwcde|smartmobilefactory)\/SMF-CocoaPods-Specs(.git)?'/m).nil?
   end
 
-  https_in_config = pods_specs_repo == 'https://github.com/smartmobilefactory/SMF-CocoaPods-Specs'
+  https_in_config = pods_specs_repo == 'https://github.com/rwcde/SMF-CocoaPods-Specs'
 
   if https_in_podfile || https_in_config
     prefix_podfile = https_in_podfile ? 'in the Podfile' : ''
