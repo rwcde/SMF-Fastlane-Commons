@@ -33,6 +33,16 @@ Only the Ruby standard library and the `unzip` command are used, no Tolgee CLI o
 | `api_key_env` | String | no | Name of the environment variable with the API key. Default `TOLGEE_API_KEY`. |
 | `api_url` | String | no | Default `ENV['TOLGEE_API_URL']`, then `https://tolgee.sosimple.de`. |
 
+**Skipping the sync:** with `SKIP_TOLGEE=true` in the environment the lane does nothing. In
+Jenkins this is the job parameter `skip_tolgee` of `androidApp`/`appleApp` (Jenkins-Pipeline-Commons),
+e.g. when Tolgee is unreachable. Without it, an unreachable Tolgee or a wrong key fails the
+build (the Phrase lane only printed such errors).
+
+**One base file per project:** all base files are imported into one Tolgee project and exported
+as a single file per language (`strings.xml` / `Localizable.strings`). Projects with several base
+files (e.g. `strings.xml` and `strings_foo.xml`, or `InfoPlist.strings`) would get them merged;
+use separate Tolgee projects or namespaces there.
+
 The API key (project API key `tgpak_…` or personal access token `tgpat_…`) needs the scopes
 `keys.view`, `keys.create`, `translations.view` and `translations.edit` (import) for the project.
 In Jenkins it is bound as `TOLGEE_API_KEY`.

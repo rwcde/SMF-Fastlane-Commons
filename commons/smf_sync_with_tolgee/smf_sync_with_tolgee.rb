@@ -10,6 +10,12 @@ TOLGEE_ANDROID_RESOURCE_DIR_KMPP = 'core/src/commonMain/resources/MR'.freeze
 TOLGEE_ANDROID_DEFAULT_KEY = 'default'.freeze
 
 private_lane :smf_sync_with_tolgee do |options|
+  # Jenkins job parameter skip_tolgee (Jenkins-Pipeline-Commons sets SKIP_TOLGEE)
+  if ENV['SKIP_TOLGEE'].to_s.downcase == 'true'
+    UI.important('Tolgee sync skipped (SKIP_TOLGEE=true)')
+    next
+  end
+
   project_id = options[:project_id]
   raise 'Unable to sync with Tolgee, missing project_id' unless project_id
 
