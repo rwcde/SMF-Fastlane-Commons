@@ -1,6 +1,6 @@
 # Synchronises the localizable files with Tolgee: new keys of the base language are uploaded
 # (existing translations in Tolgee are never overwritten), then all languages are downloaded
-# and committed. Drop-in replacement for `smf_sync_with_phrase`, see README.md.
+# and committed. Replaced the former Phrase lane (smf_sync_with_phrase), see README.md.
 
 TOLGEE_DEFAULT_API_URL = 'https://tolgee.sosimple.de'.freeze
 TOLGEE_API_KEY_ENV = 'TOLGEE_API_KEY'.freeze

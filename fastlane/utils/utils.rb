@@ -218,7 +218,7 @@ def smf_ci_flutter_error_log
 end
 
 # Merges the remote branch into the local one, e.g. before pushing commits the
-# build made itself (Phrase string updates).
+# build made itself (string updates from the Tolgee sync).
 #
 # RWCIT-2101: this used to pass `--depth=5 -X theirs`. The depth made the
 # repository shallow, which hides older build tags from `git describe`, and

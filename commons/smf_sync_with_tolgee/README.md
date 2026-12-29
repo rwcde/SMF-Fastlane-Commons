@@ -4,8 +4,8 @@
 
 The lane `smf_sync_with_tolgee` synchronises the localizable files with
 [Tolgee](https://tolgee.io) (internal instance `https://tolgee.sosimple.de`, reachable from the
-build nodes in the office network). It replaces `smf_sync_with_phrase` and takes the same
-directory options.
+build nodes in the office network). It replaced the former Phrase lane `smf_sync_with_phrase` (removed,
+RWCIT-2135) and took over its directory options.
 
 1. **Upload:** all files of the base language (Android: `values/strings*.xml`, KMP:
    `base/strings*.xml`, Apple: `<base>.lproj/*.strings`) are imported with `forceMode: KEEP`.
