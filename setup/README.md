@@ -76,22 +76,6 @@ Table of Contents
          - [`smf_pipeline_create_git_tag`](#-smf-pipeline-create-git-tag--3)
          - [`smf_push_git_tag_release`](#-smf-push-git-tag-release--2)
          - [`smf_send_slack_notification`](#-smf-send-slack-notification--3)
-     * [Flutter App Setup](#flutter-app-setup)
-       + [Pull Request Lanes](#pull-request-lanes-3)
-         - [`smf_generate_files`](#-smf-generate-files--2)
-         - [`smf_shared_setup_dependencies_pr_check`/`smf_setup_dependencies_build`](#-smf-shared-setup-dependencies-pr-check---smf-setup-dependencies-build-)
-         - [`smf_ios_build`](#-smf-ios-build-)
-         - [`smf_android_build`](#-smf-android-build-)
-         - [`smf_linter`](#-smf-linter--3)
-         - [`smf_run_unit_tests`](#-smf-run-unit-tests--1)
-         - [`smf_shared_pipeline_danger`](#-smf-shared-pipeline-danger-)
-       + [Additional Lanes used for building](#additional-lanes-used-for-building-3)
-         - [`smf_generate_changelog`](#-smf-generate-changelog--4)
-         - [`smf_pipeline_increment_build_number`](#-smf-pipeline-increment-build-number--4)
-         - [`smf_pipeline_create_git_tag`](#-smf-pipeline-create-git-tag--4)
-         - [`smf_upload_to_itunes`](#-smf-upload-to-itunes--2)
-         - [`smf_push_git_tag_release`](#-smf-push-git-tag-release--3)
-         - [`smf_send_slack_notification`](#-smf-send-slack-notification--4)
      * [macOS App Setup](#macos-app-setup)
        + [Pull Request Lanes](#pull-request-lanes-4)
          - [`smf_generate_files`](#-smf-generate-files--3)
@@ -112,7 +96,7 @@ Table of Contents
      * [Example](#example)
       
 # Common Setup
-In the following section the common default Fastlane lanes for Flutter, macOS, iOS and Android Apps will be explained. They are used for all platforms and behave in the exact same way. To see the specific behaviour of a lane have a look at the platform's section.
+In the following section the common default Fastlane lanes for macOS, iOS and Android Apps will be explained. They are used for all platforms and behave in the exact same way. To see the specific behaviour of a lane have a look at the platform's section.
 
 ### Fastlane Lanes
 
@@ -329,60 +313,6 @@ and the first one that yields a value wins:
 If no source holds a version the lane fails rather than guessing. Only the
 source that won is logged; the paths that were tried and missed are at
 `--verbose` (RWCIT-2128).
-
-
-
-
-## Flutter App Setup
-
-### Pull Request Lanes
-
-#### `smf_generate_files`
-This lane generates the Jenkinsfile if it was outdated. If there are other files which should be generated, you can overwrite this lane.
-
-#### `smf_shared_setup_dependencies_pr_check`/`smf_setup_dependencies_build`
-These lanes install pods if a podfile is present and execute `sh generate.sh` in the project. They also check multiple properties (duplicated build numbers, is there an editable app version, etc.) to reduce the risk of errors when uploading to iTunes Connect. For this check `upload_itc` must be set to true in the Config.json. There is one lane for PR-Checks and one for Builds to be able to only run code for one of the two. For example the Tolgee string sync should only be called during a build. To get to know how, have a look at the [example](#Example`). :wink:
-
-#### `smf_ios_build`
-This lane downloads the provisioning profiles and builds the iOS App of the flutter project by first building the App via flutter command `build ios` and building it as a default iOS app afterwards.
-
-#### `smf_android_build`
-This lane builds the Android app of the flutter project by using the flutter command `build apk` and saves the apk. :floppy_disk: The Keystore will be pulled if the keystore folder is defined in the Config.json. To add a folder name just add `keystore` to the build variant config. :key:
-```
-"variant": "productionRelease",
-"live": {
-"keystore": "Example"
-}
-```
-
-#### `smf_linter`
-This lane executes the flutter command `analyze` to analyze the code.
-
-#### `smf_run_unit_tests`
-This lane runs flutter unit tests by using flutter command `test`.
-
-#### `smf_shared_pipeline_danger`
-[See this lane in Common Setup](#smf_pipeline_danger)
-
-### Additional Lanes used for building
-
-#### `smf_generate_changelog`
-[See this lane in Common Setup](#smf_generate_changelog)
-
-#### `smf_pipeline_increment_build_number`
-[See this lane in Common Setup](#smf_pipeline_increment_build_number)
-
-#### `smf_pipeline_create_git_tag`
-[See this lane in Common Setup](#smf_pipeline_create_git_tag)
-
-#### `smf_upload_to_itunes`
-This lane uploads the app to Testflight. :arrow_up::airplane:
-
-#### `smf_push_git_tag_release`
-This lane pushes changes to GitHub using the created tag. It also creates a GitHub release.
-
-#### `smf_send_slack_notification`
-[See this lane in Common Setup](#smf_send_slack_notification)
 
 
 

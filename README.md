@@ -65,8 +65,6 @@ def smf_import_commons
     @fastlane_commons_dir_path = "#{smf_workspace_dir}/.fastlane-smf-commons"
   when :android
     @fastlane_commons_dir_path = "#{smf_workspace_dir}/.idea/.fastlane-smf-commons"
-  when :flutter
-    @fastlane_commons_dir_path = "#{smf_workspace_dir}/.idea/.fastlane-smf-commons"
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise 'Unknown Platform'

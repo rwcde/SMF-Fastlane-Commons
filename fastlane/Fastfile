@@ -18,8 +18,6 @@ def smf_import_commons
     @fastlane_commons_dir_path = "#{smf_workspace_dir}/.fastlane-smf-commons"
   when :android
     @fastlane_commons_dir_path = "#{smf_workspace_dir}/.idea/.fastlane-smf-commons"
-  when :flutter
-    @fastlane_commons_dir_path = "#{smf_workspace_dir}/.idea/.fastlane-smf-commons"
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise 'Unknown Platform'
@@ -46,8 +44,6 @@ def smf_import_commons
     setup_file_path = "#{@fastlane_commons_dir_path}/setup/ios_framework_setup.rb"
   when :android
     setup_file_path = "#{@fastlane_commons_dir_path}/setup/android_setup.rb"
-  when :flutter
-    setup_file_path = "#{@fastlane_commons_dir_path}/setup/flutter_setup.rb"
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise 'Unknown platform'
@@ -116,8 +112,8 @@ error do |lane, exception, options|
   slack_channel = smf_config_get(nil, :project, :slack_channel)
 
   case @platform
-  when :ios, :macos, :ios_framework, :android, :flutter, :apple
-    UI.message('Handling exception for iOS/macOS/iOS-Framework/android/flutter.')
+  when :ios, :macos, :ios_framework, :android, :apple
+    UI.message('Handling exception for iOS/macOS/iOS-Framework/android.')
     name = smf_get_default_name_and_version(build_variant)
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")

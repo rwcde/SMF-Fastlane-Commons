@@ -132,7 +132,7 @@ private_lane :smf_build_apple_app do |options|
     # Determine project path (handle workspace vs project scenarios)
     project_path = "#{project_name}.xcodeproj"
     if workspace && !workspace.empty?
-      # Extract project path from workspace path for Flutter/workspace scenarios
+      # Extract project path from workspace path for workspace scenarios
       workspace_dir = File.dirname(workspace)
       potential_path = "#{workspace_dir}/#{project_name}.xcodeproj"
       project_path = potential_path if File.exist?(potential_path)
@@ -307,13 +307,6 @@ def smf_is_using_old_build_system
   project_root = smf_workspace_dir
 
   return false if project_root.nil?
-
-  case @platform
-  when :flutter
-    project_root = project_root + "/ios"
-  else
-    project_root = project_root
-  end
 
   workspace_file = `cd #{project_root} && ls | grep -E "(.|\s)+\.xcworkspace"`.gsub("\n", "")
 

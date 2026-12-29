@@ -42,8 +42,6 @@ private_lane :smf_send_message do |options|
     ci_error_log = smf_ci_ios_error_log
   when :android
     ci_error_log = $SMF_CI_ANDROID_ERROR_LOG.to_s
-  when :flutter
-    ci_error_log = $SMF_CI_FLUTTER_ERROR_LOG.to_s
   else
     UI.message("There is no platform \"#{@platform}\", exiting...")
     raise 'Unknown platform'

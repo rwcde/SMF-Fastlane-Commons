@@ -44,7 +44,7 @@ def smf_config_get(build_variant, *keys)
     end
 
     return build_variants.dig(build_variant, *keys)
-  when :ios, :macos, :ios_framework, :android, :flutter
+  when :ios, :macos, :ios_framework, :android
     build_variants.dig(build_variant, *keys)
   else
     return nil
@@ -70,15 +70,6 @@ def smf_get_icloud_environment(build_variant)
     )
 
     return config_icloud_environment unless config_icloud_environment.nil?
-  when :flutter
-    config_icloud_environment = @smf_fastlane_config.dig(
-      :build_variants,
-      build_variant,
-      :ios,
-      :icloud_environment
-    )
-
-    return config_icloud_environment unless config_icloud_environment.nil?
   end
 
   icloud_environment
@@ -95,14 +86,6 @@ def smf_get_xcconfig_name(build_variant)
        build_variant,
        :xcconfig_name,
        :archive
-    )
-  when :flutter
-    xcconfig_name = @smf_fastlane_config.dig(
-      :build_variants,
-      build_variant,
-      :ios,
-      :xcconfig_name,
-      :archive
     )
   end
 

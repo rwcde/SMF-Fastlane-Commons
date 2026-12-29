@@ -28,7 +28,6 @@ private_lane :smf_danger do |options|
 
   _smf_find_paths_of('ktlint.xml').each { |path| checkstyle_paths.push(path) }
   _smf_find_paths_of('detekt.xml').each { |path| checkstyle_paths.push(path) }
-  _smf_find_paths_of('flutter_analyzer.xml').each { |path| checkstyle_paths.push(path) }
 
   ENV['DANGER_ANDROID_LINT_PATHS'] = JSON.dump(lint_paths)
   ENV['DANGER_JUNIT_PATHS'] = JSON.dump(junit_result_paths)

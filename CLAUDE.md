@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-SMF-Fastlane-Commons is a collection of reusable Fastlane lanes and tools for mobile app development across iOS, Android, and Flutter platforms. This repository serves as a shared library that gets cloned into projects as a git submodule.
+SMF-Fastlane-Commons is a collection of reusable Fastlane lanes and tools for mobile app development across iOS and Android platforms. This repository serves as a shared library that gets cloned into projects as a git submodule.
 
 ## Development Commands
 
@@ -28,7 +28,6 @@ fastlane smf_setup_dependencies_pr_check
 1. **Setup Files** (`setup/`): Platform-specific entry points that define the main lanes called by Jenkins
    - `apple_setup.rb` - iOS/macOS lanes
    - `android_setup.rb` - Android lanes  
-   - `flutter_setup.rb` - Flutter lanes
    - `ios_framework_setup.rb` - iOS framework lanes
 
 2. **Commons** (`commons/`): Reusable lane implementations organized by function
@@ -46,7 +45,7 @@ fastlane smf_setup_dependencies_pr_check
 
 - **Naming Convention**: All custom functions/lanes start with `smf_` prefix
 - **Private Functions**: Functions used only within a file are prefixed with `_smf_`
-- **Platform Detection**: Uses `@platform` variable to determine iOS/Android/Flutter context
+- **Platform Detection**: Uses `@platform` variable to determine iOS/Android context
 - **Configuration**: Reads from `Config.json` in the consuming project via `@smf_fastlane_config`
 
 ### Import System
@@ -56,7 +55,7 @@ The repository uses a dynamic import system based on platform:
 1. `smf_import_commons` function determines platform from `@platform` variable
 2. Clones/updates the commons repo to project-specific location:
    - iOS/macOS: `<workspace>/.fastlane-smf-commons`
-   - Android/Flutter: `<workspace>/.idea/.fastlane-smf-commons`
+   - Android: `<workspace>/.idea/.fastlane-smf-commons`
 3. Imports all Ruby files from commons, utils, APIs, and tools directories
 4. Loads platform-specific setup file
 
